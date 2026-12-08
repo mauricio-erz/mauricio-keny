@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentina &amp; Mateo — Invitación de Boda</title>
+  <meta name="description" content="Invitación digital de boda de Valentina y Mateo. 22 de Mayo de 2027 en San Miguel de Allende." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --paper-alt: #F3EDE3;
+      --paper-card: #FFFFFF;
+      --ink: #2B2623;
+      --ink-muted: #6B625B;
+      --sage: #4C5F50;
+      --sage-dark: #38483C;
+      --sage-soft: #E9EFEA;
+      --gold: #B6925A;
+      --gold-soft: #F5EFE4;
+      --line: #E5DDD0;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-image: radial-gradient(rgba(182, 146, 90, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    .font-serif-editorial {
+      font-family: "Didot", "Bodoni MT", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+    }
+
+    .tracking-editorial {
+      letter-spacing: 0.22em;
+    }
+
+    .card-stationery {
+      background-color: var(--paper-card);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px -12px rgba(43, 38, 35, 0.07);
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Subtle pulse for active map pin */
+    @keyframes pinPulse {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.7); opacity: 0; }
+    }
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+
+    /* Fade-in reveal */
+    .reveal {
+      animation: fadeUp 0.6s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar on horizontal mobile nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E9EFEA] selection:text-[#38483C]">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F2]/90 border-b border-[#E5DDD0]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#inicio" class="font-serif-editorial text-lg tracking-widest text-[#2B2623] shrink-0">
+        V <span class="text-[#B6925A]">&amp;</span> M
+      </a>
+      <nav aria-label="Navegación principal" class="flex items-center gap-5 overflow-x-auto no-scrollbar text-xs uppercase tracking-[0.16em] text-[#6B625B]">
+        <a href="#evento" class="hover:text-[#4C5F50] transition-colors whitespace-nowrap py-1">Evento</a>
+        <a href="#ubicacion" class="hover:text-[#4C5F50] transition-colors whitespace-nowrap py-1">Mapa</a>
+        <a href="#itinerario" class="hover:text-[#4C5F50] transition-colors whitespace-nowrap py-1">Itinerario</a>
+        <a href="#vestimenta" class="hover:text-[#4C5F50] transition-colors whitespace-nowrap py-1">Vestimenta</a>
+        <a href="#regalos" class="hover:text-[#4C5F50] transition-colors whitespace-nowrap py-1">Regalos</a>
+        <a href="#rsvp" class="px-3.5 py-1.5 rounded-full bg-[#4C5F50] text-white hover:bg-[#38483C] transition-colors whitespace-nowrap">RSVP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- HERO / PORTADA -->
+    <section id="inicio" class="pt-10 sm:pt-14 pb-12 text-center reveal">
+      <div class="card-stationery rounded-2xl px-6 sm:px-14 py-12 sm:py-16 relative overflow-hidden">
+        <!-- Decorative inner frame -->
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-[#E5DDD0]/80 rounded-xl"></div>
+
+        <!-- Botanical Top SVG -->
+        <div class="flex justify-center mb-6 relative">
+          <svg width="120" height="44" viewBox="0 0 120 44" fill="none" aria-hidden="true" class="text-[#4C5F50]">
+            <path d="M60 36C60 24 44 14 22 14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M60 36C60 24 76 14 98 14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M40 19C35 13 30 10 24 10C28 15 33 19 40 19Z" fill="#E9EFEA" stroke="currentColor" stroke-width="1"/>
+            <path d="M49 23C46 16 42 12 37 10C39 16 43 21 49 23Z" fill="#E9EFEA" stroke="currentColor" stroke-width="1"/>
+            <path d="M80 19C85 13 90 10 96 10C92 15 87 19 80 19Z" fill="#E9EFEA" stroke="currentColor" stroke-width="1"/>
+            <path d="M71 23C74 16 78 12 83 10C81 16 77 21 71 23Z" fill="#E9EFEA" stroke="currentColor" stroke-width="1"/>
+            <circle cx="60" cy="14" r="3.5" fill="#B6925A"/>
+            <circle cx="60" cy="14" r="7" stroke="#B6925A" stroke-width="0.8" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+
+        <p class="text-xs uppercase tracking-editorial text-[#B6925A] font-medium mb-4 relative">
+          Con la bendición de nuestras familias
+        </p>
+
+        <h1 class="font-serif-editorial text-4xl sm:text-6xl font-normal text-[#2B2623] tracking-wide leading-tight relative">
+          Valentina <span class="italic text-[#B6925A] font-light">&amp;</span> Mateo
+        </h1>
+
+        <p class="mt-5 max-w-lg mx-auto text-sm sm:text-base text-[#6B625B] leading-relaxed relative">
+          Nos encantaría celebrar junto a ti el comienzo de nuestra nueva historia. Acompáñanos en este día tan especial.
+        </p>
+
+        <div class="gold-divider w-36 mx-auto my-8 relative"></div>
+
+        <!-- Date & Place Highlight -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm tracking-widest uppercase text-[#2B2623] relative">
+          <span>Sábado</span>
+          <span class="hidden sm:inline text-[#B6925A]">•</span>
+          <span class="font-serif-editorial text-2xl sm:text-3xl tracking-normal text-[#4C5F50]">22 de Mayo, 2027</span>
+          <span class="hidden sm:inline text-[#B6925A]">•</span>
+          <span>17:00 hrs</span>
+        </div>
+        <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#6B625B] relative">
+          San Miguel de Allende, Guanajuato
+        </p>
+
+        <!-- Live Countdown -->
+        <div class="mt-9 max-w-md mx-auto relative">
+          <p class="text-xs uppercase tracking-[0.18em] text-[#6B625B] mb-3">Faltan</p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+            <div class="bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl py-3 px-2">
+              <div id="cd-days" class="font-serif-editorial text-2xl sm:text-3xl text-[#2B2623] tabular-nums">--</div>
+              <div class="text-xs text-[#6B625B] uppercase tracking-wider mt-0.5">Días</div>
+            </div>
+            <div class="bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl py-3 px-2">
+              <div id="cd-hours" class="font-serif-editorial text-2xl sm:text-3xl text-[#2B2623] tabular-nums">--</div>
+              <div class="text-xs text-[#6B625B] uppercase tracking-wider mt-0.5">Hrs</div>
+            </div>
+            <div class="bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl py-3 px-2">
+              <div id="cd-mins" class="font-serif-editorial text-2xl sm:text-3xl text-[#2B2623] tabular-nums">--</div>
+              <div class="text-xs text-[#6B625B] uppercase tracking-wider mt-0.5">Min</div>
+            </div>
+            <div class="bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl py-3 px-2">
+              <div id="cd-secs" class="font-serif-editorial text-2xl sm:text-3xl text-[#4C5F50] tabular-nums">--</div>
+              <div class="text-xs text-[#6B625B] uppercase tracking-wider mt-0.5">Seg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3 relative">
+          <a href="#rsvp" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4C5F50] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#38483C] transition-all shadow-sm">
+            Confirmar Asistencia
+          </a>
+          <button id="btn-add-calendar" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF7F2] border border-[#D8CEBE] text-[#2B2623] text-xs uppercase tracking-[0.14em] font-medium hover:border-[#B6925A] hover:bg-[#F5EFE4] transition-all cursor-pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Guardar en Calendario
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CEREMONIA Y RECEPCIÓN -->
+    <section id="evento" class="py-10 scroll-mt-16">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Dónde y Cuándo</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#2B2623] mt-1">Detalles del Evento</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Ceremonia -->
+        <article class="card-stationery rounded-2xl p-7 text-center flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#E9EFEA] text-[#4C5F50] flex items-center justify-center mb-4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4"/><path d="M10 4h4"/><path d="M6 22V10l6-4 6 4v12"/><path d="M2 22h20"/><path d="M10 22v-5a2 2 0 0 1 4 0v5"/>
+              </svg>
+            </div>
+            <p class="text-xs uppercase tracking-[0.18em] text-[#B6925A]">Ceremonia Religiosa</p>
+            <h3 class="font-serif-editorial text-2xl text-[#2B2623] mt-1">Parroquia de San Miguel Arcángel</h3>
+            <p class="mt-3 text-sm font-medium text-[#4C5F50]">17:00 hrs · Puntualidad agradecida</p>
+            <p class="mt-2 text-sm text-[#6B625B] leading-relaxed">
+              Plaza Principal s/n, Zona Centro,<br/>37700 San Miguel de Allende, Gto.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-[#EFE8DC] flex flex-wrap justify-center gap-2">
+            <button type="button" data-select-venue="ceremonia" class="venue-jump-btn px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#D8CEBE] text-xs uppercase tracking-wider text-[#2B2623] hover:border-[#4C5F50] transition-colors cursor-pointer">
+              Ver en el mapa
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Miguel+Arcangel+San+Miguel+de+Allende" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#4C5F50] text-white text-xs uppercase tracking-wider hover:bg-[#38483C] transition-colors">
+              Google Maps ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Recepción -->
+        <article class="card-stationery rounded-2xl p-7 text-center flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#F5EFE4] text-[#B6925A] flex items-center justify-center mb-4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/>
+              </svg>
+            </div>
+            <p class="text-xs uppercase tracking-[0.18em] text-[#B6925A]">Recepción &amp; Cena</p>
+            <h3 class="font-serif-editorial text-2xl text-[#2B2623] mt-1">Hacienda Los Arcángeles</h3>
+            <p class="mt-3 text-sm font-medium text-[#4C5F50]">18:30 hrs · Cóctel en jardín</p>
+            <p class="mt-2 text-sm text-[#6B625B] leading-relaxed">
+              Calz. de la Estación 59, Zona Centro,<br/>37700 San Miguel de Allende, Gto.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-[#EFE8DC] flex flex-wrap justify-center gap-2">
+            <button type="button" data-select-venue="recepcion" class="venue-jump-btn px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#D8CEBE] text-xs uppercase tracking-wider text-[#2B2623] hover:border-[#4C5F50] transition-colors cursor-pointer">
+              Ver en el mapa
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Calz.+de+la+Estacion+59+San+Miguel+de+Allende" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#4C5F50] text-white text-xs uppercase tracking-wider hover:bg-[#38483C] transition-colors">
+              Google Maps ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAPA INTERACTIVO ESTILO GOOGLE MAPS -->
+    <section id="ubicacion" class="py-10 scroll-mt-16">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Cómo Llegar</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#2B2623] mt-1">Ubicación en Google Maps</h2>
+      </div>
+
+      <div class="card-stationery rounded-2xl overflow-hidden">
+        <!-- Venue Switcher Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 bg-[#FAF7F2] border-b border-[#E5DDD0]">
+          <div class="flex items-center gap-2" role="tablist" aria-label="Seleccionar ubicación">
+            <button id="tab-ceremonia" type="button" role="tab" aria-selected="true" class="map-tab px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-[#4C5F50] text-white">
+              1. Ceremonia
+            </button>
+            <button id="tab-recepcion" type="button" role="tab" aria-selected="false" class="map-tab px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-white border border-[#D8CEBE] text-[#6B625B] hover:text-[#2B2623]">
+              2. Recepción
+            </button>
+            <button id="tab-ruta" type="button" role="tab" aria-selected="false" class="map-tab px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-white border border-[#D8CEBE] text-[#6B625B] hover:text-[#2B2623]">
+              Ver Ruta (8 min)
+            </button>
+          </div>
+          <span class="text-xs text-[#6B625B] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#4C5F50]"></span>
+            Valet parking gratuito en recepción
+          </span>
+        </div>
+
+        <!-- Interactive Map Canvas (SVG Styled Google-Maps-like View) -->
+        <div class="relative bg-[#EDEAE2] h-72 sm:h-80 w-full overflow-hidden select-none">
+          <svg id="wedding-map-svg" viewBox="0 0 800 360" class="w-full h-full object-cover" role="img" aria-label="Mapa interactivo de San Miguel de Allende mostrando la Parroquia y la Hacienda">
+            <!-- Base Map Terrain -->
+            <rect width="800" height="360" fill="#ECEAE2"/>
+            <!-- Parks / Green areas -->
+            <path d="M40 30 L170 30 L185 110 L60 120 Z" fill="#D5E4D3"/>
+            <path d="M510 215 L690 200 L725 320 L535 330 Z" fill="#D5E4D3"/>
+            <rect x="260" y="135" width="90" height="65" rx="8" fill="#CBE0C8"/>
+            <!-- Secondary Streets -->
+            <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+              <line x1="0" y1="95" x2="800" y2="115"/>
+              <line x1="0" y1="220" x2="800" y2="195"/>
+              <line x1="160" y1="0" x2="190" y2="360"/>
+              <line x1="365" y1="0" x2="345" y2="360"/>
+              <line x1="560" y1="0" x2="540" y2="360"/>
+              <line x1="690" y1="0" x2="710" y2="360"/>
+            </g>
+            <!-- Main Avenues -->
+            <g stroke="#FCE8B2" stroke-width="11" stroke-linecap="round" fill="none">
+              <path d="M-10 165 Q 250 155, 450 210 T 810 250"/>
+              <path d="M295 -10 Q 305 160, 270 370"/>
+            </g>
+            <g stroke="#F6D587" stroke-width="1.2" stroke-linecap="round" fill="none">
+              <path d="M-10 165 Q 250 155, 450 210 T 810 250"/>
+              <path d="M295 -10 Q 305 160, 270 370"/>
+            </g>
+
+            <!-- Street & Landmark Labels -->
+            <text x="305" y="175" font-size="12" fill="#4C5F50" font-weight="600" text-anchor="middle">Jardín Allende</text>
+            <text x="455" y="196" font-size="12" fill="#7D746B" transform="rotate(9 455 196)">Calz. de la Estación</text>
+            <text x="112" y="78" font-size="12" fill="#5D7460" text-anchor="middle">Parque Juárez</text>
+            <text x="615" y="295" font-size="12" fill="#5D7460" text-anchor="middle">Jardines Hacienda</text>
+
+            <!-- Driving Route Path (Highlighted when Ruta is active) -->
+            <path id="map-route-line" d="M305 148 Q 375 168, 455 208 T 595 232" fill="none" stroke="#4285F4" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round" opacity="0.35"/>
+
+            <!-- Pin 1: Ceremonia (Parroquia) -->
+            <g id="pin-ceremonia" class="cursor-pointer" transform="translate(305, 148)">
+              <circle id="pulse-ceremonia" cx="0" cy="-14" r="18" fill="#4C5F50" class="pin-pulse"/>
+              <path d="M0 0 C-10 -12 -14 -20 -14 -28 A14 14 0 1 1 14 -28 C14 -20 10 -12 0 0 Z" fill="#4C5F50" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="0" cy="-28" r="5" fill="#FFFFFF"/>
+              <rect x="-66" y="-66" width="132" height="24" rx="12" fill="#2B2623" opacity="0.9"/>
+              <text x="0" y="-50" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="500">Ceremonia · 17:00</text>
+            </g>
+
+            <!-- Pin 2: Recepción (Hacienda) -->
+            <g id="pin-recepcion" class="cursor-pointer" transform="translate(595, 232)">
+              <circle id="pulse-recepcion" cx="0" cy="-14" r="18" fill="#B6925A" opacity="0"/>
+              <path d="M0 0 C-10 -12 -14 -20 -14 -28 A14 14 0 1 1 14 -28 C14 -20 10 -12 0 0 Z" fill="#B6925A" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="0" cy="-28" r="5" fill="#FFFFFF"/>
+              <rect x="-66" y="-66" width="132" height="24" rx="12" fill="#2B2623" opacity="0.9"/>
+              <text x="0" y="-50" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="500">Recepción · 18:30</text>
+            </g>
+
+            <!-- Route Badge -->
+            <g id="route-badge" transform="translate(450, 175)" opacity="0">
+              <rect x="-56" y="-15" width="112" height="28" rx="14" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
+              <text x="0" y="3" font-size="12" fill="#1A73E8" text-anchor="middle" font-weight="600">8 min · 2.4 km</text>
+            </g>
+          </svg>
+
+          <!-- Floating Map Info Card -->
+          <div class="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-96 bg-white/95 backdrop-blur-sm border border-[#E5DDD0] rounded-xl p-4 shadow-md">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p id="map-card-tag" class="text-xs uppercase tracking-wider text-[#4C5F50] font-semibold">Ceremonia · 17:00 hrs</p>
+                <h3 id="map-card-title" class="font-serif-editorial text-lg text-[#2B2623] leading-snug">Parroquia de San Miguel Arcángel</h3>
+                <p id="map-card-address" class="text-xs text-[#6B625B] mt-0.5">Plaza Principal s/n, Zona Centro, San Miguel de Allende, Gto.</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <a id="map-gmaps-link" href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Miguel+Arcangel+San+Miguel+de+Allende" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#4C5F50] text-white text-xs font-medium hover:bg-[#38483C] transition-colors">
+                Abrir en Google Maps ↗
+              </a>
+              <a id="map-waze-link" href="https://waze.com/ul?q=Parroquia+de+San+Miguel+Arcangel+San+Miguel+de+Allende" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#D8CEBE] text-[#2B2623] text-xs font-medium hover:border-[#B6925A] transition-colors">
+                Waze ↗
+              </a>
+              <button id="btn-copy-address" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#D8CEBE] text-[#2B2623] text-xs font-medium hover:border-[#4C5F50] transition-colors cursor-pointer">
+                Copiar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARIO DEL DÍA -->
+    <section id="itinerario" class="py-10 scroll-mt-16">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Momento a Momento</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#2B2623] mt-1">Itinerario del Día</h2>
+      </div>
+
+      <div class="card-stationery rounded-2xl p-6 sm:p-8">
+        <div class="relative border-l border-[#D8CEBE] ml-3 sm:ml-6 space-y-6">
+          <div class="relative pl-7 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#4C5F50] ring-4 ring-[#FAF7F2]"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 class="font-serif-editorial text-xl text-[#2B2623]">Ceremonia Religiosa</h3>
+              <span class="text-xs uppercase tracking-widest text-[#B6925A] font-semibold">17:00 hrs</span>
+            </div>
+            <p class="text-sm text-[#6B625B] mt-1">Parroquia de San Miguel Arcángel. Te recomendamos llegar 15 minutos antes.</p>
+          </div>
+
+          <div class="relative pl-7 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#B6925A] ring-4 ring-[#FAF7F2]"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 class="font-serif-editorial text-xl text-[#2B2623]">Cóctel de Bienvenida</h3>
+              <span class="text-xs uppercase tracking-widest text-[#B6925A] font-semibold">18:30 hrs</span>
+            </div>
+            <p class="text-sm text-[#6B625B] mt-1">Jardín principal de Hacienda Los Arcángeles con música acústica y barra de mixología.</p>
+          </div>
+
+          <div class="relative pl-7 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#4C5F50] ring-4 ring-[#FAF7F2]"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 class="font-serif-editorial text-xl text-[#2B2623]">Cena &amp; Brindis</h3>
+              <span class="text-xs uppercase tracking-widest text-[#B6925A] font-semibold">20:00 hrs</span>
+            </div>
+            <p class="text-sm text-[#6B625B] mt-1">Menú de tres tiempos maridado con vinos de la región.</p>
+          </div>
+
+          <div class="relative pl-7 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#B6925A] ring-4 ring-[#FAF7F2]"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <h3 class="font-serif-editorial text-xl text-[#2B2623]">Primer Baile &amp; Fiesta</h3>
+              <span class="text-xs uppercase tracking-widest text-[#B6925A] font-semibold">21:30 hrs</span>
+            </div>
+            <p class="text-sm text-[#6B625B] mt-1">¡Abre la pista con nosotros! No olvides sugerir tu canción favorita en el RSVP.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓDIGO DE VESTIMENTA Y MESA DE REGALOS -->
+    <section id="vestimenta" class="py-10 scroll-mt-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Dress Code -->
+        <div class="card-stationery rounded-2xl p-7">
+          <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Dress Code</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl text-[#2B2623] mt-1">Formal de Jardín</h2>
+          <p class="text-sm text-[#6B625B] mt-3 leading-relaxed">
+            <strong>Ellas:</strong> Vestido largo o midi. Sugerimos tacón ancho o plataforma para caminar cómodamente en jardín y empedrado.<br/>
+            <strong class="mt-2 inline-block">Ellos:</strong> Traje oscuro o gris, con o sin corbata.
+          </p>
+
+          <!-- Palette Swatches -->
+          <div class="mt-5 pt-4 border-t border-[#EFE8DC]">
+            <p class="text-xs uppercase tracking-wider text-[#6B625B] mb-2.5">Paleta sugerida</p>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 text-xs text-[#6B625B] bg-[#FAF7F2] px-2.5 py-1 rounded-full border border-[#E5DDD0]">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#4C5F50]"></span> Salvia
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-[#6B625B] bg-[#FAF7F2] px-2.5 py-1 rounded-full border border-[#E5DDD0]">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#B6925A]"></span> Champán
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-[#6B625B] bg-[#FAF7F2] px-2.5 py-1 rounded-full border border-[#E5DDD0]">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#9E6B5E]"></span> Terracota
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-[#6B625B] bg-[#FAF7F2] px-2.5 py-1 rounded-full border border-[#E5DDD0]">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#2C3A47]"></span> Azul Noche
+              </span>
+            </div>
+            <p class="mt-3 text-xs text-[#8C6D46] bg-[#F5EFE4] rounded-lg px-3 py-2">
+              Nota amable: agradecemos reservar el color blanco y marfil exclusivamente para la novia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mesa de Regalos -->
+        <div id="regalos" class="card-stationery rounded-2xl p-7 flex flex-col justify-between scroll-mt-16">
+          <div>
+            <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Mesa de Regalos</p>
+            <h2 class="font-serif-editorial text-2xl sm:text-3xl text-[#2B2623] mt-1">Tu presencia es el mejor regalo</h2>
+            <p class="text-sm text-[#6B625B] mt-3 leading-relaxed">
+              Si deseas tener un detalle con nosotros para nuestra luna de miel o nuestro nuevo hogar, puedes hacerlo a través de:
+            </p>
+          </div>
+
+          <div class="mt-5 space-y-3">
+            <!-- Bank Transfer Toggle -->
+            <div class="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs uppercase tracking-wider font-semibold text-[#2B2623]">Transferencia · Luna de Miel</p>
+                  <p class="text-xs text-[#6B625B] mt-0.5">BBVA · Valentina Morales</p>
+                </div>
+                <button id="btn-copy-clabe" type="button" class="px-3 py-1.5 rounded-full bg-white border border-[#D8CEBE] text-xs font-medium text-[#2B2623] hover:border-[#4C5F50] transition-colors cursor-pointer">
+                  Copiar CLABE
+                </button>
+              </div>
+              <p class="mt-2 font-mono text-xs text-[#4C5F50] tracking-wider select-all">0121 8001 5492 8374 12</p>
+            </div>
+
+            <!-- Store Registry -->
+            <div class="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs uppercase tracking-wider font-semibold text-[#2B2623]">Mesa Departamental</p>
+                <p class="text-xs text-[#6B625B] mt-0.5">Evento #514829 · Valentina &amp; Mateo</p>
+              </div>
+              <button id="btn-copy-evento" type="button" class="px-3 py-1.5 rounded-full bg-white border border-[#D8CEBE] text-xs font-medium text-[#2B2623] hover:border-[#4C5F50] transition-colors cursor-pointer">
+                Copiar #
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMACIÓN ÚTIL (ACORDEÓN INTERACTIVO) -->
+    <section class="py-6">
+      <div class="card-stationery rounded-2xl p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Para tu Comodidad</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl text-[#2B2623] mt-1">Información Importante</h2>
+        </div>
+
+        <div class="divide-y divide-[#EFE8DC]">
+          <details class="py-3.5 group" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-[#2B2623]">
+              <span>¿Pueden asistir niños?</span>
+              <span class="text-[#B6925A] transition-transform group-open:rotate-45 text-lg leading-none">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#6B625B] leading-relaxed">
+              Adoramos a tus pequeños, sin embargo hemos planeado esta celebración como un evento <strong>solo para adultos</strong> para que puedan disfrutar y relajarse al máximo.
+            </p>
+          </details>
+
+          <details class="py-3.5 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-[#2B2623]">
+              <span>Hospedaje con tarifa preferencial</span>
+              <span class="text-[#B6925A] transition-transform group-open:rotate-45 text-lg leading-none">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#6B625B] leading-relaxed">
+              Contamos con bloqueo de habitaciones en <strong>Hotel Casa Naranjo</strong> (a 5 min de la hacienda). Menciona el código <code class="px-1.5 py-0.5 rounded bg-[#FAF7F2] border border-[#E5DDD0] text-[#4C5F50] font-mono text-xs">BODAVM27</code> al reservar antes del 15 de abril.
+            </p>
+          </details>
+
+          <details class="py-3.5 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-[#2B2623]">
+              <span>Transporte y estacionamiento</span>
+              <span class="text-[#B6925A] transition-transform group-open:rotate-45 text-lg leading-none">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#6B625B] leading-relaxed">
+              Habrá servicio de <strong>valet parking sin costo</strong> en la Hacienda y camionetas shuttle saliendo desde el Jardín Principal al terminar la ceremonia (18:10 hrs).
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP INTERACTIVO -->
+    <section id="rsvp" class="py-10 scroll-mt-16">
+      <div class="card-stationery rounded-2xl p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Confirma antes del 20 de Abril</p>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#2B2623] mt-1">Confirmar Asistencia</h2>
+          <p class="text-sm text-[#6B625B] mt-2">Por favor confírmanos tu asistencia para reservar tu lugar.</p>
+        </div>
+
+        <!-- RSVP Form -->
+        <form id="rsvp-form" class="max-w-xl mx-auto space-y-5">
+          <!-- Attendance Toggle -->
+          <div>
+            <span class="block text-xs uppercase tracking-wider text-[#6B625B] mb-2">¿Nos acompañas? *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="choice-yes" data-attending="yes" class="rsvp-choice py-3.5 px-4 rounded-xl border-2 border-[#4C5F50] bg-[#E9EFEA] text-[#38483C] text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-2">
+                <span>✓</span> ¡Sí, ahí estaré!
+              </button>
+              <button type="button" id="choice-no" data-attending="no" class="rsvp-choice py-3.5 px-4 rounded-xl border border-[#D8CEBE] bg-[#FAF7F2] text-[#6B625B] text-sm font-medium hover:border-[#B6925A] transition-all cursor-pointer flex items-center justify-center gap-2">
+                <span>✕</span> No podré asistir
+              </button>
+            </div>
+          </div>
+
+          <!-- Name & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-name" class="block text-xs uppercase tracking-wider text-[#6B625B] mb-1.5">Nombre completo *</label>
+              <input id="guest-name" name="name" type="text" required placeholder="Ej. Sofía Hernández" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE] text-sm text-[#2B2623] focus:outline-none focus:border-[#4C5F50] focus:bg-white transition-colors" />
+            </div>
+            <div>
+              <label for="guest-phone" class="block text-xs uppercase tracking-wider text-[#6B625B] mb-1.5">WhatsApp / Teléfono</label>
+              <input id="guest-phone" name="phone" type="tel" placeholder="Ej. 55 1234 5678" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE] text-sm text-[#2B2623] focus:outline-none focus:border-[#4C5F50] focus:bg-white transition-colors" />
+            </div>
+          </div>
+
+          <!-- Conditional Attending Fields -->
+          <div id="attending-details" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Guest Counter -->
+              <div>
+                <span class="block text-xs uppercase tracking-wider text-[#6B625B] mb-1.5">Número de asistentes</span>
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE]">
+                  <button type="button" id="guests-minus" aria-label="Disminuir invitados" class="w-8 h-8 rounded-lg bg-white border border-[#E5DDD0] text-[#2B2623] hover:border-[#4C5F50] cursor-pointer font-medium">−</button>
+                  <span id="guests-count" class="text-sm font-semibold text-[#2B2623] tabular-nums">2 personas</span>
+                  <button type="button" id="guests-plus" aria-label="Aumentar invitados" class="w-8 h-8 rounded-lg bg-white border border-[#E5DDD0] text-[#2B2623] hover:border-[#4C5F50] cursor-pointer font-medium">+</button>
+                </div>
+              </div>
+
+              <!-- Dietary Preference -->
+              <div>
+                <label for="guest-diet" class="block text-xs uppercase tracking-wider text-[#6B625B] mb-1.5">Menú / Alergias</label>
+                <select id="guest-diet" name="diet" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE] text-sm text-[#2B2623] focus:outline-none focus:border-[#4C5F50] focus:bg-white transition-colors">
+                  <option value="Estándar">Menú estándar</option>
+                  <option value="Vegetariano">Menú vegetariano</option>
+                  <option value="Vegano">Menú vegano</option>
+                  <option value="Sin gluten">Sin gluten / Celíaco</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Song Request -->
+            <div>
+              <label for="guest-song" class="block text-xs uppercase tracking-wider text-[#6B625B] mb-1.5">Sugiere una canción para la fiesta</label>
+              <input id="guest-song" name="song" type="text" placeholder="Ej. Perfect — Ed Sheeran / La Bikina" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE] text-sm text-[#2B2623] focus:outline-none focus:border-[#4C5F50] focus:bg-white transition-colors" />
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="guest-message" class="block text-xs uppercase tracking-wider text-[#6B625B] mb-1.5">Mensaje para los novios (opcional)</label>
+            <textarea id="guest-message" name="message" rows="2" placeholder="¡Les deseamos toda la felicidad del mundo!" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8CEBE] text-sm text-[#2B2623] focus:outline-none focus:border-[#4C5F50] focus:bg-white transition-colors resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#4C5F50] text-white text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#38483C] transition-all shadow-sm cursor-pointer">
+            Enviar Confirmación
+          </button>
+        </form>
+
+        <!-- Confirmation Digital Pass (Hidden until submitted) -->
+        <div id="rsvp-success" class="hidden max-w-md mx-auto text-center reveal">
+          <div class="rounded-2xl border border-[#D8CEBE] bg-[#FAF7F2] p-6 sm:p-8">
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#4C5F50] text-white flex items-center justify-center text-xl mb-4">✓</div>
+            <p class="text-xs uppercase tracking-editorial text-[#B6925A]">Respuesta Registrada</p>
+            <h3 id="pass-title" class="font-serif-editorial text-2xl text-[#2B2623] mt-1">¡Gracias por confirmar!</h3>
+            <p id="pass-subtitle" class="text-sm text-[#6B625B] mt-2"></p>
+
+            <div id="pass-details" class="mt-5 p-4 rounded-xl bg-white border border-[#E5DDD0] text-left text-xs space-y-2 text-[#6B625B]"></div>
+
+            <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+              <button id="btn-pass-calendar" type="button" class="px-4 py-2.5 rounded-full bg-[#4C5F50] text-white text-xs uppercase tracking-wider hover:bg-[#38483C] transition-colors cursor-pointer">
+                Descargar Calendario (.ics)
+              </button>
+              <button id="btn-edit-rsvp" type="button" class="px-4 py-2.5 rounded-full bg-white border border-[#D8CEBE] text-[#2B2623] text-xs uppercase tracking-wider hover:border-[#4C5F50] transition-colors cursor-pointer">
+                Editar Respuesta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-6 pb-8 text-center">
+      <div class="gold-divider w-28 mx-auto mb-6"></div>
+      <p class="font-serif-editorial text-2xl text-[#2B2623]">Valentina &amp; Mateo</p>
+      <p class="text-xs uppercase tracking-[0.2em] text-[#6B625B] mt-1">22 · 05 · 2027</p>
+      <div class="mt-4 flex items-center justify-center gap-3">
+        <button id="btn-copy-hashtag" type="button" class="px-4 py-1.5 rounded-full bg-white border border-[#E5DDD0] text-xs text-[#4C5F50] hover:border-[#4C5F50] transition-colors cursor-pointer">
+          #ValentinaYMateo2027
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-4 py-2.5 rounded-full bg-[#2B2623] text-white text-xs tracking-wide shadow-lg">
+    Copiado al portapapeles
+  </div>
+
+  <script>
+    (function () {
+      // --- 1. Live Countdown to May 22, 2027 17:00 CST ---
+      const weddingDate = new Date("2027-05-22T17:00:00-06:00").getTime();
+      const elDays = document.getElementById("cd-days");
+      const elHours = document.getElementById("cd-hours");
+      const elMins = document.getElementById("cd-mins");
+      const elSecs = document.getElementById("cd-secs");
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, weddingDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days);
+        elHours.textContent = String(hours).padStart(2, "0");
+        elMins.textContent = String(mins).padStart(2, "0");
+        elSecs.textContent = String(secs).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // --- 2. Toast Helper ---
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("opacity-0", "translate-y-4");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+          toastEl.classList.add("opacity-0", "translate-y-4");
+        }, 2400);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg);
+        } catch {
+          showToast(successMsg);
+        }
+      }
+
+      // --- 3. Interactive Map Logic ---
+      const venues = {
+        ceremonia: {
+          tag: "Ceremonia · 17:00 hrs",
+          title: "Parroquia de San Miguel Arcángel",
+          address: "Plaza Principal s/n, Zona Centro, San Miguel de Allende, Gto.",
+          gmaps: "https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Miguel+Arcangel+San+Miguel+de+Allende",
+          waze: "https://waze.com/ul?q=Parroquia+de+San+Miguel+Arcangel+San+Miguel+de+Allende"
+        },
+        recepcion: {
+          tag: "Recepción · 18:30 hrs",
+          title: "Hacienda Los Arcángeles",
+          address: "Calz. de la Estación 59, Zona Centro, San Miguel de Allende, Gto.",
+          gmaps: "https://www.google.com/maps/search/?api=1&query=Calz.+de+la+Estacion+59+San+Miguel+de+Allende",
+          waze: "https://waze.com/ul?q=Calz.+de+la+Estacion+59+San+Miguel+de+Allende"
+        },
+        ruta: {
+          tag: "Traslado · 8 min en auto (2.4 km)",
+          title: "De la Parroquia a Hacienda Los Arcángeles",
+          address: "Shuttle para invitados disponible a las 18:10 hrs frente al Jardín Principal.",
+          gmaps: "https://www.google.com/maps/dir/Parroquia+de+San+Miguel+Arcangel,+San+Miguel+de+Allende/Calz.+de+la+Estacion+59,+San+Miguel+de+Allende",
+          waze: "https://waze.com/ul?q=Calz.+de+la+Estacion+59+San+Miguel+de+Allende"
+        }
+      };
+
+      let activeVenue = "ceremonia";
+      const mapTag = document.getElementById("map-card-tag");
+      const mapTitle = document.getElementById("map-card-title");
+      const mapAddress = document.getElementById("map-card-address");
+      const mapGmaps = document.getElementById("map-gmaps-link");
+      const mapWaze = document.getElementById("map-waze-link");
+      const routeLine = document.getElementById("map-route-line");
+      const routeBadge = document.getElementById("route-badge");
+      const pulseCeremonia = document.getElementById("pulse-ceremonia");
+      const pulseRecepcion = document.getElementById("pulse-recepcion");
+
+      function selectVenue(key) {
+        activeVenue = key;
+        const v = venues[key];
+        mapTag.textContent = v.tag;
+        mapTitle.textContent = v.title;
+        mapAddress.textContent = v.address;
+        mapGmaps.href = v.gmaps;
+        mapWaze.href = v.waze;
+
+        // Update tabs styling
+        document.querySelectorAll(".map-tab").forEach((btn) => {
+          const isMatch = btn.id === "tab-" + key;
+          btn.setAttribute("aria-selected", String(isMatch));
+          if (isMatch) {
+            btn.className = "map-tab px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-[#4C5F50] text-white";
+          } else {
+            btn.className = "map-tab px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer bg-white border border-[#D8CEBE] text-[#6B625B] hover:text-[#2B2623]";
+          }
+        });
+
+        // Update SVG visual states
+        if (key === "ceremonia") {
+          pulseCeremonia.setAttribute("class", "pin-pulse");
+          pulseCeremonia.setAttribute("opacity", "0.35");
+          pulseRecepcion.setAttribute("class", "");
+          pulseRecepcion.setAttribute("opacity", "0");
+          routeLine.setAttribute("opacity", "0.28");
+          routeBadge.setAttribute("opacity", "0");
+        } else if (key === "recepcion") {
+          pulseCeremonia.setAttribute("class", "");
+          pulseCeremonia.setAttribute("opacity", "0");
+          pulseRecepcion.setAttribute("class", "pin-pulse");
+          pulseRecepcion.setAttribute("opacity", "0.35");
+          routeLine.setAttribute("opacity", "0.28");
+          routeBadge.setAttribute("opacity", "0");
+        } else {
+          pulseCeremonia.setAttribute("class", "pin-pulse");
+          pulseRecepcion.setAttribute("class", "pin-pulse");
+          routeLine.setAttribute("opacity", "0.95");
+          routeBadge.setAttribute("opacity", "1");
+        }
+      }
+
+      document.getElementById("tab-ceremonia").addEventListener("click", () => selectVenue("ceremonia"));
+      document.getElementById("tab-recepcion").addEventListener("click", () => selectVenue("recepcion"));
+      document.getElementById("tab-ruta").addEventListener("click", () => selectVenue("ruta"));
+      document.getElementById("pin-ceremonia").addEventListener("click", () => selectVenue("ceremonia"));
+      document.getElementById("pin-recepcion").addEventListener("click", () => selectVenue("recepcion"));
+
+      document.querySelectorAll(".venue-jump-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = btn.getAttribute("data-select-venue");
+          selectVenue(v);
+          document.getElementById("ubicacion").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("btn-copy-address").addEventListener("click", () => {
+        copyText(venues[activeVenue].title + " — " + venues[activeVenue].address, "Dirección copiada");
+      });
+
+      // --- 4. Copy Buttons (Registry & Hashtag) ---
+      document.getElementById("btn-copy-clabe").addEventListener("click", () => {
+        copyText("012180015492837412", "CLABE bancaria copiada");
+      });
+      document.getElementById("btn-copy-evento").addEventListener("click", () => {
+        copyText("514829", "Número de evento copiado");
+      });
+      document.getElementById("btn-copy-hashtag").addEventListener("click", () => {
+        copyText("#ValentinaYMateo2027", "Hashtag #ValentinaYMateo2027 copiado");
+      });
+
+      // --- 5. Download Calendar (.ics) ---
+      function downloadICS() {
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//ValentinaYMateo//Boda2027//ES",
+          "BEGIN:VEVENT",
+          "DTSTART:20270522T230000Z",
+          "DTEND:20270523T080000Z",
+          "SUMMARY:Boda de Valentina & Mateo",
+          "DESCRIPTION:Ceremonia Religiosa 17:00 hrs en Parroquia de San Miguel Arcángel. Recepción 18:30 hrs en Hacienda Los Arcángeles.",
+          "LOCATION:Parroquia de San Miguel Arcángel, San Miguel de Allende, Gto.",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Boda-Valentina-y-Mateo.ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Evento descargado para tu calendario");
+      }
+
+      document.getElementById("btn-add-calendar").addEventListener("click", downloadICS);
+      document.getElementById("btn-pass-calendar").addEventListener("click", downloadICS);
+
+      // --- 6. Interactive RSVP Form ---
+      let attending = "yes";
+      let guestCount = 2;
+
+      const btnYes = document.getElementById("choice-yes");
+      const btnNo = document.getElementById("choice-no");
+      const attendingDetails = document.getElementById("attending-details");
+      const guestsCountEl = document.getElementById("guests-count");
+      const rsvpForm = document.getElementById("rsvp-form");
+      const rsvpSuccess = document.getElementById("rsvp-success");
+
+      function updateChoiceUI() {
+        if (attending === "yes") {
+          btnYes.className = "rsvp-choice py-3.5 px-4 rounded-xl border-2 border-[#4C5F50] bg-[#E9EFEA] text-[#38483C] text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-2";
+          btnNo.className = "rsvp-choice py-3.5 px-4 rounded-xl border border-[#D8CEBE] bg-[#FAF7F2] text-[#6B625B] text-sm font-medium hover:border-[#B6925A] transition-all cursor-pointer flex items-center justify-center gap-2";
+          attendingDetails.classList.remove("hidden");
+        } else {
+          btnNo.className = "rsvp-choice py-3.5 px-4 rounded-xl border-2 border-[#B6925A] bg-[#F5EFE4] text-[#2B2623] text-sm font-medium transition-all cursor-pointer flex items-center justify-center gap-2";
+          btnYes.className = "rsvp-choice py-3.5 px-4 rounded-xl border border-[#D8CEBE] bg-[#FAF7F2] text-[#6B625B] text-sm font-medium hover:border-[#4C5F50] transition-all cursor-pointer flex items-center justify-center gap-2";
+          attendingDetails.classList.add("hidden");
+        }
+      }
+
+      btnYes.addEventListener("click", () => { attending = "yes"; updateChoiceUI(); });
+      btnNo.addEventListener("click", () => { attending = "no"; updateChoiceUI(); });
+
+      function updateGuestCount() {
+        guestsCountEl.textContent = guestCount + (guestCount === 1 ? " persona" : " personas");
+      }
+      document.getElementById("guests-minus").addEventListener("click", () => {
+        if (guestCount > 1) { guestCount--; updateGuestCount(); }
+      });
+      document.getElementById("guests-plus").addEventListener("click", () => {
+        if (guestCount < 4) { guestCount++; updateGuestCount(); }
+      });
+
+      function escapeHTML(str) {
+        return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      rsvpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("guest-name").value.trim();
+        const phone = document.getElementById("guest-phone").value.trim();
+        const diet = document.getElementById("guest-diet").value;
+        const song = document.getElementById("guest-song").value.trim();
+        const message = document.getElementById("guest-message").value.trim();
+
+        const passTitle = document.getElementById("pass-title");
+        const passSubtitle = document.getElementById("pass-subtitle");
+        const passDetails = document.getElementById("pass-details");
+        const btnPassCal = document.getElementById("btn-pass-calendar");
+
+        if (attending === "yes") {
+          passTitle.textContent = "¡Nos vemos pronto, " + name + "!";
+          passSubtitle.textContent = "Tu pase digital para la boda de Valentina & Mateo ha sido confirmado.";
+          btnPassCal.classList.remove("hidden");
+          passDetails.innerHTML =
+            `<div class="flex justify-between"><span>Invitado:</span><strong class="text-[#2B2623]">${escapeHTML(name)}</strong></div>` +
+            `<div class="flex justify-between"><span>Lugares reservados:</span><strong class="text-[#4C5F50]">${guestCount} ${guestCount === 1 ? "persona" : "personas"}</strong></div>` +
+            `<div class="flex justify-between"><span>Menú:</span><strong class="text-[#2B2623]">${escapeHTML(diet)}</strong></div>` +
+            (song ? `<div class="flex justify-between gap-4"><span>Canción sugerida:</span><strong class="text-[#2B2623] text-right">${escapeHTML(song)}</strong></div>` : "") +
+            (phone ? `<div class="flex justify-between"><span>Contacto:</span><strong class="text-[#2B2623]">${escapeHTML(phone)}</strong></div>` : "") +
+            (message ? `<div class="pt-2 mt-2 border-t border-[#EFE8DC] italic text-[#6B625B]">“${escapeHTML(message)}”</div>` : "");
+        } else {
+          passTitle.textContent = "Gracias por avisarnos, " + name;
+          passSubtitle.textContent = "Lamentamos que no puedas acompañarnos, ¡te tendremos muy presente ese día!";
+          btnPassCal.classList.add("hidden");
+          passDetails.innerHTML =
+            `<div class="flex justify-between"><span>Invitado:</span><strong class="text-[#2B2623]">${escapeHTML(name)}</strong></div>` +
+            `<div class="flex justify-between"><span>Estado:</span><strong class="text-[#B6925A]">No asistirá</strong></div>` +
+            (message ? `<div class="pt-2 mt-2 border-t border-[#EFE8DC] italic text-[#6B625B]">“${escapeHTML(message)}”</div>` : "");
+        }
+
+        rsvpForm.classList.add("hidden");
+        rsvpSuccess.classList.remove("hidden");
+        showToast("Confirmación guardada");
+      });
+
+      document.getElementById("btn-edit-rsvp").addEventListener("click", () => {
+        rsvpSuccess.classList.add("hidden");
+        rsvpForm.classList.remove("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>
